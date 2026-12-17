@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  --bg-cosmic: radial-gradient(ellipse at 30% 20%, #2d1b6b 0%, #1a0f4e 30%, #0d0a2e 65%, #080520 100%);
+  --bg-cosmic-overlay: linear-gradient(180deg, #581ceb0f 0%, transparent 50%, #08052066 100%);
+  --color-primary: #8b5cf6;
+  --color-gold: #facc15;
+  --color-gold-hover: #fef08a;
+  --color-text-light: #ffffff;
+  --color-text-muted: #cbd5e1;
+  --color-text-subtle: #94a3b8;
+
+  --glass-bg: #2e1e5a85;
+  --glass-bg-strong: #1e143cb8;
+  --glass-border: #ffffff24;
+  --glass-shadow: 0 16px 48px #0000008c;
+  --glass-blur: blur(22px);
+
+  --color-wonder: #c084fc;
+  --color-story: #fb923c;
+  --color-simulate: #38bdf8;
+  --color-play: #4ade80;
+  --color-reflect: #818cf8;
+
+  --header-h: 56px;
+
+  font-family: Nunito, Inter, system-ui, -apple-system, sans-serif;
+}

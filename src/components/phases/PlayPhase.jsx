@@ -1,258 +1,434 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ACTIONS } from '../../hooks/useGameState';
-import QuestionRenderer from '../quiz/QuestionRenderer';
-import Mascot from '../shared/Mascot';
-import { calcXP, calcStars, canUnlockNextWorld } from '../../utils/scoring';
-import { checkBadges } from '../../utils/badgeEngine';
-import { generateSessionQuestions } from '../../utils/shuffle';
-import { narrate, stopAudio } from '../../utils/audio';
-import { PRAISE_VARIANTS, WRONG_VARIANTS, HINT_VARIANTS } from '../../utils/narration';
-import questionBank from '../../data/questionBank';
+// src/components/phases/PlayPhase.jsx
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { FloatingSymbols } from '../shared/FloatingSymbols.jsx';
+import { KingdomMap } from '../gamification/KingdomMap.jsx';
+import { QuestionRenderer } from '../quiz/QuestionRenderer.jsx';
+import { BossBattleModal } from '../quiz/BossBattleModal.jsx';
+import { FeedbackOverlay } from '../shared/FeedbackOverlay.jsx';
+import { BadgesModal } from '../gamification/BadgesModal.jsx';
+import { generateSession } from '../../data/questionBank.js';
+import { WORLDS } from '../../config/worlds.config.js';
+import { calcStarsNormalised, calcXP } from '../../utils/scoring.js';
+import { checkBadges } from '../../utils/badgeEngine.js';
+import { narrate, playClickSound, playCorrectChime, playWrongBuzz } from '../../utils/audio.js';
+import { PRAISE_VARIANTS, WRONG_VARIANTS, HINT_VARIANTS } from '../../utils/narration.js';
 
-const WORLD_THEMES = [
-  { name: 'Circle Island', emoji: '🏝️', color: '#3f51b5' },
-  { name: 'Coin Kingdom', emoji: '👑', color: '#ffc107' },
-  { name: 'Shape Safari', emoji: '🌿', color: '#4caf50' },
-  { name: 'Corner Check', emoji: '🔷', color: '#1a237e' },
-  { name: 'Pattern Path', emoji: '🧩', color: '#7c5cbf' },
-  { name: 'TF Tower', emoji: '🏰', color: '#ff7043' },
-  { name: 'Oddity Ocean', emoji: '🌊', color: '#283593' },
-  { name: 'Scene Search', emoji: '🔎', color: '#8d6e63' },
-  { name: 'Word World', emoji: '📝', color: '#e91e63' },
-  { name: 'Circle Palace', emoji: '🏛️', color: '#f9a825' },
+const MODE_LIST = [
+  { id: 'guided', name: 'Guided Practice', icon: '🧭', questions: 5, hints: true, timed: false, lives: null },
+  { id: 'independent', name: 'Independent', icon: '📝', questions: 10, hints: false, timed: false, lives: null },
+  { id: 'timed', name: 'Timed Rush', icon: '⏱️', questions: 8, hints: false, timed: true, lives: null },
+  { id: 'boss', name: 'Boss Battle', icon: '👑', questions: 5, hints: false, timed: false, lives: 3 },
 ];
 
-const PlayPhase = ({ state, dispatch, onComplete, audioEnabled }) => {
-  const [showFeedback, setShowFeedback] = useState(false);
-  const [feedbackData, setFeedbackData] = useState(null);
-  const [localHints, setLocalHints] = useState(0);
-  const [localAttempts, setLocalAttempts] = useState(0);
-  const [showWorldMap, setShowWorldMap] = useState(true);
-  const initialized = useRef(false);
+export function PlayPhase({
+  muted = false,
+  xp = 0,
+  streak = 0,
+  bestStreak = 0,
+  totalCorrect = 0,
+  totalAnswered = 0,
+  simCompleted = [false, false, false],
+  bossesDefeated = 0,
+  badges = [],
+  worldResults = Array(10).fill(null),
+  onUpdateScore,
+  onGoReflect,
+}) {
+  const [selectedMode, setSelectedMode] = useState('independent');
+  const [activeWorld, setActiveWorld] = useState(null);
+  const [pendingBossWorld, setPendingBossWorld] = useState(null);
+  const [questions, setQuestions] = useState([]);
+  const [qIdx, setQIdx] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [feedback, setFeedback] = useState(null);
+  const [hintLevel, setHintLevel] = useState(0);
+  const [lives, setLives] = useState(3);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [correctInSession, setCorrectInSession] = useState(0);
+  const [showBadgesModal, setShowBadgesModal] = useState(false);
+
+  const timerRef = useRef(null);
+
+  const totalStars = worldResults.reduce((a, b) => a + (b || 0), 0);
+  const allWorldsCompleted = worldResults.every((r) => r != null && r > 0);
+
+  const handleTimeout = useCallback(() => {
+    const q = questions[qIdx];
+    if (!q) return;
+
+    playWrongBuzz();
+    onUpdateScore({
+      xpDelta: 0,
+      isCorrect: false,
+      newBadges: [],
+    });
+
+    setFeedback({
+      status: 'wrong',
+      title: 'Time’s Up! ⏱️',
+      explanation: `60 seconds ran out! ${q.explanation}`,
+      xpGained: 0,
+      badge: null,
+    });
+  }, [questions, qIdx, onUpdateScore]);
 
   useEffect(() => {
-    if (!initialized.current && state.questionSet.length === 0) {
-      initialized.current = true;
-      const questions = generateSessionQuestions(questionBank);
-      dispatch({ type: ACTIONS.LOAD_QUESTIONS, payload: questions });
+    if (activeWorld !== null && selectedMode === 'timed' && !feedback) {
+      timerRef.current = setInterval(() => {
+        setTimeLeft((t) => {
+          if (t <= 1) {
+            clearInterval(timerRef.current);
+            handleTimeout();
+            return 0;
+          }
+          return t - 1;
+        });
+      }, 1000);
     }
-  }, [dispatch, state.questionSet.length]);
+    return () => clearInterval(timerRef.current);
+  }, [activeWorld, selectedMode, qIdx, feedback, handleTimeout]);
 
-  const currentQ = state.questionSet[state.currentQuestion];
-  const currentWorld = Math.floor(state.currentQuestion / 10);
-  const questionInWorld = state.currentQuestion % 10;
+  const startWorldSession = (worldIdx, modeId = selectedMode) => {
+    const sessionQuestions = generateSession(worldIdx, modeId);
+    const modeConfig = MODE_LIST.find((m) => m.id === modeId) || MODE_LIST[1];
 
-  if (state.currentQuestion >= 100 || state.currentQuestion >= state.questionSet.length) {
-    return (
-      <div className="play-phase" style={{ justifyContent: 'center' }}>
-        <div className="world-complete-card">
-          <Mascot mood="celebrating" size={120} />
-          <h2 className="world-complete-title">All Worlds Complete! 🎉</h2>
-          <div className="world-complete-score">
-            Total XP: {state.xp}
-          </div>
-          <div className="world-complete-stars">
-            {'⭐'.repeat(Math.min(5, state.totalStars))}
-          </div>
-          <button className="btn btn-primary btn-lg" onClick={onComplete} style={{ marginTop: '24px' }}>
-            Continue to Reflect 📓
-          </button>
-        </div>
-      </div>
-    );
-  }
+    setQuestions(sessionQuestions);
+    setQIdx(0);
+    setSelectedOption(null);
+    setFeedback(null);
+    setHintLevel(0);
+    setCorrectInSession(0);
+    setTimeLeft(60);
+    setLives(modeConfig.lives || 3);
 
-  if (showWorldMap) {
-    return (
-      <div className="play-phase">
-        <div className="play-header">
-          <h2 className="play-title">🗺️ World Map</h2>
-          <div className="play-subtitle">
-            <span className="play-xp-badge">XP: {state.xp} • 🔥 Streak: {state.streak}</span>
-          </div>
-        </div>
+    if (modeId === 'boss') {
+      setPendingBossWorld(worldIdx);
+    } else {
+      setActiveWorld(worldIdx);
+    }
+  };
 
-        <div className="world-map">
-          {WORLD_THEMES.map((world, i) => {
-            const isUnlocked = i === 0 || canUnlockNextWorld(state.worldScores[i - 1]);
-            const score = state.worldScores[i];
-            const stars = score !== null ? calcStars(score) : 0;
-            const isCurrent = i === currentWorld;
+  const handleOptionSelect = (opt) => {
+    playClickSound();
+    if (selectedOption !== null || feedback !== null) return;
+    setSelectedOption(opt);
 
-            return (
-              <div
-                key={i}
-                className={`world-card ${isUnlocked ? 'unlocked' : 'locked'} ${score !== null ? 'completed' : ''}`}
-                style={{ '--world-color': world.color, borderColor: isCurrent ? world.color : '' }}
-                onClick={() => {
-                  if (isUnlocked && (isCurrent || score === null)) setShowWorldMap(false);
-                }}
-              >
-                {!isUnlocked && <div className="world-lock">🔒</div>}
-                <div className="world-icon">{world.emoji}</div>
-                <div className="world-name" style={{ color: isCurrent ? world.color : 'inherit' }}>{world.name}</div>
-                
-                {score !== null && (
-                  <div className="world-stars">
-                    {'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}
-                    <span className="world-score">Score: {score}</span>
-                  </div>
-                )}
-                
-                {isCurrent && score === null && (
-                  <div className="world-play-btn">PLAY</div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {state.badges.length > 0 && (
-          <div style={{ marginTop: '32px', textAlign: 'center' }}>
-            <h4 style={{ color: 'var(--text-secondary)', marginBottom: '12px' }}>Badges Earned</h4>
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', fontSize: '2rem' }}>
-              {state.badges.map(b => (
-                <span key={b} title={b}>
-                  {b === 'circle_spotter' ? '🔵' : b === 'shape_sorter' ? '🏅' : b === 'circle_champion' ? '🥈' :
-                   b === 'shape_master' ? '🥇' : b === 'perfect_round' ? '💎' : b === 'streak_legend' ? '🔥' :
-                   b === 'full_explorer' ? '🌟' : '⭐'}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (!currentQ) return null;
-
-  const handleAnswer = (answer) => {
-    if (showFeedback) return;
-    stopAudio();
-
-    const isCorrect = String(answer) === String(currentQ.correctAnswer);
+    const q = questions[qIdx];
+    const isCorrect = String(opt) === String(q.correctAnswer);
 
     if (isCorrect) {
-      const xpEarned = calcXP(localAttempts + 1, localHints, state.streak);
-      dispatch({ type: ACTIONS.ANSWER_CORRECT, payload: { xpEarned, starsEarned: 0 } });
+      playCorrectChime();
+      const nextCorrect = correctInSession + 1;
+      setCorrectInSession(nextCorrect);
+      const earnedXP = calcXP({ attempts: 1, hintsUsed: hintLevel, streak: streak + 1 });
 
-      const newBadges = checkBadges({ ...state, streak: state.streak + 1, maxStreak: Math.max(state.maxStreak, state.streak + 1) });
-      newBadges.forEach(b => dispatch({ type: ACTIONS.UNLOCK_BADGE, payload: b }));
+      if (!muted) {
+        const praise = PRAISE_VARIANTS[qIdx % PRAISE_VARIANTS.length];
+        narrate([praise], true);
+      }
 
-      const praiseVariant = PRAISE_VARIANTS[Math.floor(Math.random() * PRAISE_VARIANTS.length)];
-      narrate([praiseVariant], audioEnabled);
+      const nextBadges = checkBadges({
+        totalCorrect: totalCorrect + 1,
+        totalAnswered: totalAnswered + 1,
+        streak: streak + 1,
+        bestStreak: Math.max(bestStreak, streak + 1),
+        simCompleted,
+        worldResults,
+        bossesDefeated,
+        journeyComplete: false,
+        badges,
+      });
 
-      setFeedbackData({ isCorrect: true, message: currentQ.explanation });
-      setShowFeedback(true);
+      onUpdateScore({
+        xpDelta: earnedXP,
+        isCorrect: true,
+        newBadges: nextBadges.map((b) => b.id),
+      });
 
-      setTimeout(() => {
-        setShowFeedback(false);
-        setFeedbackData(null);
-        setLocalHints(0);
-        setLocalAttempts(0);
-
-        if ((state.currentQuestion + 1) % 10 === 0) {
-          dispatch({ type: ACTIONS.NEXT_QUESTION });
-          setShowWorldMap(true);
-        } else {
-          dispatch({ type: ACTIONS.NEXT_QUESTION });
-        }
-      }, 2000);
+      setFeedback({
+        status: 'correct',
+        title: 'Spot On! 🎯',
+        explanation: q.explanation,
+        xpGained: earnedXP,
+        badge: nextBadges.length > 0 ? nextBadges[0] : null,
+      });
     } else {
-      const newAttempts = localAttempts + 1;
-      setLocalAttempts(newAttempts);
-      dispatch({ type: ACTIONS.ANSWER_INCORRECT });
+      playWrongBuzz();
+      let nextLives = lives;
+      if (selectedMode === 'boss') {
+        nextLives = lives - 1;
+        setLives(nextLives);
+      }
 
-      const wrongVariant = WRONG_VARIANTS[Math.floor(Math.random() * WRONG_VARIANTS.length)];
-      narrate([wrongVariant], audioEnabled);
+      if (!muted) {
+        const wrong = WRONG_VARIANTS[qIdx % WRONG_VARIANTS.length];
+        narrate([wrong], true);
+      }
 
-      if (newAttempts >= 2) {
-        setFeedbackData({ isCorrect: false, message: currentQ.explanation });
-        setShowFeedback(true);
+      onUpdateScore({
+        xpDelta: 0,
+        isCorrect: false,
+        newBadges: [],
+      });
 
-        setTimeout(() => {
-          setShowFeedback(false);
-          setFeedbackData(null);
-          setLocalHints(0);
-          setLocalAttempts(0);
+      setFeedback({
+        status: 'wrong',
+        title: nextLives <= 0 && selectedMode === 'boss' ? 'Out of Hearts!' : 'Not Quite! 🔍',
+        explanation: q.explanation,
+        xpGained: 0,
+        badge: null,
+      });
+    }
+  };
 
-          if ((state.currentQuestion + 1) % 10 === 0) {
-            dispatch({ type: ACTIONS.NEXT_QUESTION });
-            setShowWorldMap(true);
-          } else {
-            dispatch({ type: ACTIONS.NEXT_QUESTION });
-          }
-        }, 3000);
-      } else {
-        setLocalHints(prev => prev + 1);
-        dispatch({ type: ACTIONS.USE_HINT });
+  const finishQuizSession = (correctCount) => {
+    clearInterval(timerRef.current);
+    const totalQ = questions.length;
+    const starsEarned = calcStarsNormalised(correctCount, totalQ);
+
+    onUpdateScore({
+      worldIdx: activeWorld,
+      stars: starsEarned,
+      bossWon: selectedMode === 'boss' && lives > 0 && starsEarned >= 1,
+    });
+
+    setActiveWorld(null);
+  };
+
+  const handleNextQuestion = () => {
+    playClickSound();
+    setFeedback(null);
+    setSelectedOption(null);
+    setHintLevel(0);
+    setTimeLeft(60);
+
+    if (selectedMode === 'boss' && lives <= 0) {
+      finishQuizSession(correctInSession);
+      return;
+    }
+
+    if (qIdx < questions.length - 1) {
+      setQIdx((i) => i + 1);
+    } else {
+      finishQuizSession(correctInSession);
+    }
+  };
+
+  const handleUseHint = () => {
+    playClickSound();
+    if (hintLevel < 2) {
+      const nextHint = hintLevel + 1;
+      setHintLevel(nextHint);
+      if (!muted) {
+        narrate([HINT_VARIANTS[nextHint - 1] || HINT_VARIANTS[0]], true);
       }
     }
   };
 
-  const handleHint = () => {
-    if (localHints < 2) {
-      setLocalHints(prev => prev + 1);
-      dispatch({ type: ACTIONS.USE_HINT });
-      const hintVariant = HINT_VARIANTS[Math.floor(Math.random() * HINT_VARIANTS.length)];
-      narrate([hintVariant], audioEnabled);
-    }
-  };
+  const currentQ = questions[qIdx];
 
   return (
-    <div className="play-phase">
-      <div className="hud">
-        <div className="hud-item" style={{ color: WORLD_THEMES[currentWorld]?.color }}>
-          {WORLD_THEMES[currentWorld]?.emoji} {WORLD_THEMES[currentWorld]?.name}
-        </div>
-        <div className="hud-item" style={{ color: 'var(--gold)' }}>
-          ⚡ {state.xp} | 🔥 {state.streak}
-        </div>
-        <button className="btn-outline btn-sm" onClick={() => setShowWorldMap(true)} style={{ borderRadius: 'var(--radius-full)' }}>
-          🗺️ Map
-        </button>
-      </div>
+    <div className="flex-1 min-h-0 flex flex-col items-center justify-center p-3 sm:p-4 relative overflow-hidden select-none z-10">
+      <FloatingSymbols />
 
-      <div className="progress-bar-container" style={{ maxWidth: '700px', marginBottom: '24px' }}>
-        <div className="progress-bar-label">
-          <span>Question {questionInWorld + 1} of 10</span>
-        </div>
-        <div className="progress-bar-track">
-          <div 
-            className="progress-bar-fill" 
-            style={{ 
-              width: `${((questionInWorld) / 10) * 100}%`,
-              background: WORLD_THEMES[currentWorld]?.color || 'var(--gold)'
-            }} 
-          />
-        </div>
-      </div>
+      <div className="w-full max-w-6xl max-h-[calc(100dvh-var(--header-h,56px)-16px)] h-full glass-card flex flex-col items-center text-center fade-in-up z-20 my-auto py-3 sm:py-4 px-4 sm:px-7 overflow-hidden bg-[#160b38]/95 border-2 border-purple-400/40 rounded-3xl shadow-2xl backdrop-blur-md">
+        <div className="phase-band phase-band--play shrink-0" />
 
-      {localHints < 2 && !showFeedback && (
-        <button className="btn-outline btn-sm" onClick={handleHint} style={{ marginBottom: '16px', color: 'var(--gold)', borderColor: 'var(--gold)' }}>
-          💡 Hint ({2 - localHints} left)
-        </button>
-      )}
+        {/* VIEW 1: WORLD MAP & MODE SELECTOR */}
+        {activeWorld === null && (
+          <div className="w-full flex flex-col items-center flex-1 min-h-0 overflow-hidden">
+            <div className="w-full flex items-center justify-between mb-2.5 shrink-0 flex-wrap gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="text-2xl sm:text-3xl">🎮</span>
+                <div className="text-left">
+                  <h2 className="font-display font-black text-emerald-200 text-lg sm:text-2xl leading-tight">
+                    Circle Adventure Worlds
+                  </h2>
+                  <span className="text-[11px] sm:text-xs font-extrabold text-emerald-300">
+                    10 Worlds · Earn 1★ in World n to unlock World n+1
+                  </span>
+                </div>
+              </div>
 
-      <QuestionRenderer
-        question={currentQ}
-        onAnswer={handleAnswer}
-        hintsUsed={localHints}
-        attemptCount={localAttempts}
-      />
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    playClickSound();
+                    setShowBadgesModal(true);
+                  }}
+                  className="bg-[#14082c]/90 border border-purple-400/40 rounded-full px-3 py-1 flex items-center gap-1.5 shadow-md cursor-pointer hover:border-amber-400 transition"
+                >
+                  <span className="text-sm">🎖️</span>
+                  <span className="font-display font-black text-white text-xs sm:text-sm">
+                    {badges.length} Badges
+                  </span>
+                </button>
 
-      {showFeedback && feedbackData && (
-        <div className="feedback-overlay">
-          <div className={`feedback-content ${feedbackData.isCorrect ? 'correct' : 'wrong'}`}>
-            <div className="feedback-emoji">{feedbackData.isCorrect ? '✨' : '🤔'}</div>
-            <div className="feedback-message">{feedbackData.isCorrect ? 'Excellent!' : 'Not Quite!'}</div>
-            <div className="feedback-sub">{feedbackData.message}</div>
+                <div className="bg-[#14082c]/90 border border-emerald-400/40 rounded-full px-3 py-1 flex items-center gap-1.5 shadow-md">
+                  <span className="text-amber-400 text-sm">⭐</span>
+                  <span className="font-display font-black text-white text-xs sm:text-sm">
+                    {totalStars} / 30
+                  </span>
+                </div>
+
+                {allWorldsCompleted && (
+                  <button
+                    onClick={onGoReflect}
+                    className="btn-gold text-xs sm:text-sm font-black px-4 py-1.5 shadow-lg cursor-pointer animate-bounce"
+                  >
+                    Go to Reflect 📝
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Mode Selector Tabs */}
+            <div className="w-full max-w-2xl bg-[#120726]/80 border border-white/10 rounded-2xl p-1.5 mb-2.5 flex items-center justify-center gap-1.5 shrink-0">
+              {MODE_LIST.map((m) => {
+                const isActive = selectedMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => {
+                      playClickSound();
+                      setSelectedMode(m.id);
+                    }}
+                    className={`flex-1 py-1.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                      isActive
+                        ? 'bg-emerald-500 text-slate-950 shadow-md font-black scale-[1.02]'
+                        : 'text-slate-300 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    <span>{m.icon}</span>
+                    <span className="truncate">{m.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 10 Worlds Grid */}
+            <div className="w-full flex-1 min-h-0 overflow-y-auto">
+              <KingdomMap
+                worldResults={worldResults}
+                onSelectWorld={(wIdx) => {
+                  playClickSound();
+                  startWorldSession(wIdx, selectedMode);
+                }}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
+
+        {/* VIEW 2: ACTIVE QUESTION SESSION */}
+        {activeWorld !== null && currentQ && (
+          <div className="w-full flex flex-col items-center flex-1 min-h-0 overflow-y-auto overflow-x-hidden justify-between">
+            <div className="w-full max-w-4xl flex items-center justify-between border-b border-white/10 pb-2 mb-2 shrink-0">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    playClickSound();
+                    clearInterval(timerRef.current);
+                    setActiveWorld(null);
+                  }}
+                  className="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full transition cursor-pointer"
+                >
+                  ← Map
+                </button>
+                <div className="flex items-baseline gap-1.5 text-left">
+                  <span className="font-display font-black text-sm sm:text-base text-white">
+                    {WORLDS[activeWorld].name}
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-400 hidden sm:inline">
+                    ({MODE_LIST.find((m) => m.id === selectedMode)?.name || 'Play'})
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {selectedMode === 'boss' && (
+                  <div className="flex items-center gap-1 bg-rose-950/70 border border-rose-400/40 px-2.5 py-0.5 rounded-full text-rose-300 text-xs font-bold">
+                    <span>❤️</span>
+                    <span>{lives}</span>
+                  </div>
+                )}
+
+                {selectedMode === 'timed' && (
+                  <div
+                    className={`flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-black ${
+                      timeLeft <= 10
+                        ? 'bg-rose-950/80 border-rose-400 text-rose-300 animate-pulse'
+                        : 'bg-white/10 border-white/20 text-amber-300'
+                    }`}
+                  >
+                    <span>⏱️</span>
+                    <span>{timeLeft}s</span>
+                  </div>
+                )}
+
+                <div className="flex items-center gap-1 bg-[#14082c]/90 border border-amber-400/40 px-2.5 py-0.5 rounded-full text-xs font-black text-amber-300">
+                  <span>🔥</span>
+                  <span>{streak}</span>
+                </div>
+
+                <div className="bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full text-xs font-black text-slate-200">
+                  Q {qIdx + 1} / {questions.length}
+                </div>
+
+                <div className="hidden sm:flex items-center gap-1 bg-[#14082c]/90 border border-purple-400/40 px-2.5 py-0.5 rounded-full text-xs font-black text-purple-200">
+                  <span>✨</span>
+                  <span>{xp} XP</span>
+                </div>
+              </div>
+            </div>
+
+            <QuestionRenderer
+              question={currentQ}
+              selectedOption={selectedOption}
+              onSelectOption={handleOptionSelect}
+              showHints={selectedMode === 'guided'}
+              hintLevel={hintLevel}
+              onUseHint={handleUseHint}
+              disabled={selectedOption !== null}
+            />
+
+            {feedback && (
+              <FeedbackOverlay
+                status={feedback.status}
+                title={feedback.title}
+                explanation={feedback.explanation}
+                xpGained={feedback.xpGained}
+                badge={feedback.badge}
+                onNext={handleNextQuestion}
+                nextLabel={qIdx < questions.length - 1 ? 'Next Question →' : 'Finish World ✓'}
+              />
+            )}
+          </div>
+        )}
+
+        {/* Boss Battle Intro Modal */}
+        {pendingBossWorld !== null && (
+          <BossBattleModal
+            boss={WORLDS[pendingBossWorld].boss}
+            lives={3}
+            onClose={() => setPendingBossWorld(null)}
+            onStart={() => {
+              const target = pendingBossWorld;
+              setPendingBossWorld(null);
+              setActiveWorld(target);
+            }}
+          />
+        )}
+
+        {/* Badges Modal */}
+        {showBadgesModal && (
+          <BadgesModal
+            onClose={() => setShowBadgesModal(false)}
+            unlockedBadges={badges}
+          />
+        )}
+      </div>
     </div>
   );
-};
+}
 
 export default PlayPhase;

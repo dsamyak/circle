@@ -1,5 +1,3 @@
-import React from 'react';
-
 const CircleSVG = ({
   size = 120,
   fill = '#4A90D9',

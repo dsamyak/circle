@@ -1,133 +1,243 @@
-/**
- * ElevenLabs Audio Engine
- * Pipeline: audioMap (static) → memory cache → dynamic API → silent skip
- * No browser Web Speech API fallback — ever.
- */
+// utils/audio.js — High fidelity audio engine (static audioMap + ElevenLabs + Web Audio effects)
 import audioMap from './audioMap.js';
 
-const VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'; // Alice
-const MODEL_ID = 'eleven_multilingual_v2';
-
-const STYLE_SETTINGS = {
-  statement:     { stability: 0.70, similarity_boost: 0.80, style: 0.30 },
-  instruction:   { stability: 0.75, similarity_boost: 0.85, style: 0.25 },
-  question:      { stability: 0.55, similarity_boost: 0.80, style: 0.50 },
-  encouragement: { stability: 0.60, similarity_boost: 0.85, style: 0.55 },
-  emphasis:      { stability: 0.80, similarity_boost: 0.85, style: 0.20 },
-  thinking:      { stability: 0.60, similarity_boost: 0.80, style: 0.40 },
-  celebration:   { stability: 0.50, similarity_boost: 0.90, style: 0.70 },
-};
-
-// In-memory cache for dynamically generated audio URLs
-const elevenLabsCache = {};
-
-// Currently playing audio element (for stopping)
+let isMuted = false;
 let currentAudio = null;
+let audioQueue = [];
+let currentPlaybackSession = 0;
 
-/**
- * Get an audio URL for the given text.
- * 1. Check static audioMap
- * 2. Check in-memory cache
- * 3. Dynamic ElevenLabs API call
- * 4. Return null (silent skip)
- */
-export async function getAudioUrl(text, style = 'statement') {
-  // 1. Static map
-  if (audioMap[text]) {
-    return audioMap[text];
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx && typeof window !== 'undefined') {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) {
+      audioCtx = new AudioContext();
+    }
   }
-
-  // 2. Memory cache
-  if (elevenLabsCache[text]) {
-    return elevenLabsCache[text];
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
   }
+  return audioCtx;
+}
 
-  // 3. Dynamic generation
-  const apiKey = import.meta.env.VITE_ELEVENLABS_API_KEY;
-  if (!apiKey) return null;
-
+export function playClickSound() {
+  if (isMuted) return;
   try {
-    const response = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}`,
-      {
-        method: 'POST',
-        headers: {
-          'xi-api-key': apiKey,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          text,
-          model_id: MODEL_ID,
-          voice_settings: STYLE_SETTINGS[style] || STYLE_SETTINGS.statement,
-        }),
-      }
-    );
-
-    if (!response.ok) return null;
-
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    elevenLabsCache[text] = url;
-    return url;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(620, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.04);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.05);
   } catch {
-    return null;
+    // ignore
   }
 }
 
-/**
- * Speak a single text segment. Returns a promise that resolves when done.
- */
-export function speak(text, style = 'statement') {
-  return new Promise(async (resolve) => {
-    const url = await getAudioUrl(text, style);
-    if (!url) { resolve(); return; }
+export function playCorrectChime() {
+  if (isMuted) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.12, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.25);
+    });
+  } catch {
+    // ignore
+  }
+}
 
-    try {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-      }
-      currentAudio = new Audio(url);
-      currentAudio.onended = () => { currentAudio = null; resolve(); };
-      currentAudio.onerror = () => { currentAudio = null; resolve(); };
-      await currentAudio.play();
-    } catch {
-      resolve();
+export function playWrongBuzz() {
+  if (isMuted) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(170, now + 0.16);
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  } catch {
+    // ignore
+  }
+}
+
+export function setMuted(muted) {
+  isMuted = muted;
+  if (isMuted) {
+    stopNarration();
+  }
+}
+
+export function isAudioMuted() {
+  return isMuted;
+}
+
+export function stopNarration() {
+  currentPlaybackSession++;
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.onended = null;
+    currentAudio.onerror = null;
+    currentAudio.src = '';
+    currentAudio = null;
+  }
+  audioQueue = [];
+}
+
+export const stopAudio = stopNarration;
+
+const dynamicAudioCache = new Map();
+const ELEVENLABS_VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2';
+const API_KEY = import.meta.env?.VITE_ELEVENLABS_API_KEY || '';
+
+export function getAudioUrl(text) {
+  if (!text) return null;
+  if (audioMap && audioMap[text]) {
+    return audioMap[text];
+  }
+  if (dynamicAudioCache.has(text)) {
+    return dynamicAudioCache.get(text);
+  }
+  return null;
+}
+
+export async function resolveAudioUrl(text) {
+  if (!text) return null;
+  const staticUrl = getAudioUrl(text);
+  if (staticUrl) return staticUrl;
+  if (!API_KEY) return null;
+
+  try {
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${ELEVENLABS_VOICE_ID}`, {
+      method: 'POST',
+      headers: {
+        'xi-api-key': API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        text,
+        model_id: 'eleven_multilingual_v2',
+        voice_settings: { stability: 0.6, similarity_boost: 0.8 }
+      })
+    });
+    if (res.ok) {
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      dynamicAudioCache.set(text, blobUrl);
+      return blobUrl;
     }
+  } catch {
+    // silent skip
+  }
+  return null;
+}
+
+export function narrate(segments, audioEnabledOrRestart = true) {
+  // Support both narrate(segments, true/false) where false may mean muted in old callers
+  if (isMuted || audioEnabledOrRestart === false) {
+    return Promise.resolve();
+  }
+  stopNarration();
+  if (!segments || segments.length === 0) return Promise.resolve();
+
+  const queue = Array.isArray(segments) ? [...segments] : [segments];
+  audioQueue = queue;
+
+  return new Promise((resolve) => {
+    playNextInQueue(resolve);
   });
 }
 
-/**
- * Stop currently playing audio.
- */
-export function stopAudio() {
+async function playNextInQueue(onComplete) {
+  if (isMuted || audioQueue.length === 0) {
+    currentAudio = null;
+    if (onComplete) onComplete();
+    return;
+  }
+
+  const sessionId = currentPlaybackSession;
+
+  const item = audioQueue.shift();
+  const text = typeof item === 'string' ? item : item?.text;
+  if (!text) {
+    playNextInQueue(onComplete);
+    return;
+  }
+
+  let url = getAudioUrl(text);
+  if (!url) {
+    url = await resolveAudioUrl(text);
+  }
+
+  if (sessionId !== currentPlaybackSession) {
+    if (onComplete) onComplete();
+    return;
+  }
+
+  if (!url) {
+    playNextInQueue(onComplete);
+    return;
+  }
+
   if (currentAudio) {
     currentAudio.pause();
-    currentAudio.currentTime = 0;
+    currentAudio.onended = null;
+    currentAudio.onerror = null;
     currentAudio = null;
   }
-}
 
-/**
- * Play an array of narration segments sequentially.
- * Eagerly preloads the next segment while the current one plays.
- */
-export async function narrate(segments, audioEnabled = true) {
-  if (!audioEnabled || !segments || segments.length === 0) return;
-
-  for (let i = 0; i < segments.length; i++) {
-    // Preload next segment
-    if (i + 1 < segments.length) {
-      getAudioUrl(segments[i + 1].text, segments[i + 1].style);
+  try {
+    const audio = new Audio(url);
+    currentAudio = audio;
+    audio.onended = () => {
+      if (sessionId === currentPlaybackSession) {
+        currentAudio = null;
+        playNextInQueue(onComplete);
+      }
+    };
+    audio.onerror = () => {
+      if (sessionId === currentPlaybackSession) {
+        currentAudio = null;
+        playNextInQueue(onComplete);
+      }
+    };
+    const p = audio.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        if (sessionId === currentPlaybackSession) {
+          playNextInQueue(onComplete);
+        }
+      });
     }
-    await speak(segments[i].text, segments[i].style);
+  } catch {
+    if (sessionId === currentPlaybackSession) {
+      playNextInQueue(onComplete);
+    }
   }
-}
-
-/**
- * Preload narration segments (non-blocking).
- */
-export function preloadNarration(segments) {
-  if (!segments) return;
-  segments.forEach(seg => getAudioUrl(seg.text, seg.style));
 }

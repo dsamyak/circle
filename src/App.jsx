@@ -1,175 +1,246 @@
-import React from 'react';
-import { useGameState, ACTIONS } from './hooks/useGameState';
-import { useLocalStorage } from './hooks/useLocalStorage';
-import FloatingNumbers from './components/FloatingNumbers';
-import IntroScreen from './components/IntroScreen';
+// src/App.jsx
+import { useReducer, useState, useEffect } from 'react';
+import { setMuted, playClickSound } from './utils/audio.js';
+import { TopNav } from './components/TopNav.jsx';
+import { IntroScreen } from './components/IntroScreen.jsx';
+import { WonderPhase } from './components/phases/WonderPhase.jsx';
+import { StoryPhase } from './components/phases/StoryPhase.jsx';
+import { SimulatePhase } from './components/phases/SimulatePhase.jsx';
+import { PlayPhase } from './components/phases/PlayPhase.jsx';
+import { ReflectPhase, CelebrationScreen } from './components/phases/ReflectPhase.jsx';
+import { checkBadges } from './utils/badgeEngine.js';
 
-import WonderPhase from './components/phases/WonderPhase';
-import StoryPhase from './components/phases/StoryPhase';
-import SimulatePhase from './components/phases/SimulatePhase';
-import PlayPhase from './components/phases/PlayPhase';
-import ReflectPhase from './components/phases/ReflectPhase';
+const INITIAL_STATE = {
+  phase: 'intro', // 'intro' | 'wonder' | 'story' | 'simulate' | 'practice' | 'reflect' | 'celebration'
+  simCompleted: [false, false, false],
+  worldResults: Array(10).fill(null),
+  xp: 0,
+  streak: 0,
+  bestStreak: 0,
+  badges: [],
+  totalCorrect: 0,
+  totalAnswered: 0,
+  bossesDefeated: 0,
+  audioEnabled: true,
+  journeyComplete: false,
+};
 
-const PHASES = [
-  { id: 'wonder', label: 'Wonder', icon: '🔍', num: '01' },
-  { id: 'story', label: 'Story', icon: '📖', num: '02' },
-  { id: 'simulate', label: 'Simulate', icon: '🧪', num: '03' },
-  { id: 'play', label: 'Play', icon: '🎮', num: '04' },
-  { id: 'reflect', label: 'Reflect', icon: '📓', num: '05' },
-];
+function appReducer(state, action) {
+  switch (action.type) {
+    case 'SET_PHASE':
+      return { ...state, phase: action.payload };
 
-function App() {
-  const [state, dispatch] = useGameState();
-
-  const handleAudioToggle = () => {
-    dispatch({ type: ACTIONS.TOGGLE_AUDIO });
-  };
-
-  const navigateTo = (phaseId) => {
-    dispatch({ type: ACTIONS.SET_PHASE, payload: phaseId });
-  };
-
-  const goHome = () => navigateTo('intro');
-
-  const showNav = state.phase !== 'intro' && state.phase !== 'results';
-
-  const renderPhase = () => {
-    switch (state.phase) {
-      case 'intro':
-        return <IntroScreen onStart={() => navigateTo('wonder')} audioEnabled={state.audioEnabled} />;
-      case 'wonder':
-        return <WonderPhase 
-                 onComplete={() => {
-                   dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'wonder' });
-                   navigateTo('story');
-                 }} 
-                 audioEnabled={state.audioEnabled} 
-               />;
-      case 'story':
-        return <StoryPhase 
-                 onComplete={() => {
-                   dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'story' });
-                   navigateTo('simulate');
-                 }}
-                 audioEnabled={state.audioEnabled}
-               />;
-      case 'simulate':
-        return <SimulatePhase 
-                 state={state}
-                 dispatch={dispatch}
-                 onComplete={() => {
-                   dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'simulate' });
-                   navigateTo('play');
-                 }}
-                 audioEnabled={state.audioEnabled}
-               />;
-      case 'play':
-        return <PlayPhase 
-                 state={state}
-                 dispatch={dispatch}
-                 onComplete={() => {
-                   dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'play' });
-                   navigateTo('reflect');
-                 }}
-                 audioEnabled={state.audioEnabled}
-               />;
-      case 'reflect':
-        return <ReflectPhase 
-                 state={state}
-                 dispatch={dispatch}
-                 onComplete={() => {
-                   dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'reflect' });
-                   navigateTo('results');
-                 }}
-                 audioEnabled={state.audioEnabled}
-               />;
-      case 'results':
-        return (
-          <div className="reflect-phase" style={{ justifyContent: 'center' }}>
-            <div className="certificate-card">
-              <div className="cert-badge">🏆</div>
-              <h2 className="cert-title">Lesson Complete!</h2>
-              <p className="cert-subtitle">You are a true Circle Explorer!</p>
-              <div className="cert-stats">
-                <div className="cert-stat">
-                  <div className="cert-stat-value">⚡ {state.xp}</div>
-                  <div className="cert-stat-label">XP Earned</div>
-                </div>
-                <div className="cert-stat">
-                  <div className="cert-stat-value">⭐ {state.totalStars}</div>
-                  <div className="cert-stat-label">Stars</div>
-                </div>
-                <div className="cert-stat">
-                  <div className="cert-stat-value">🔥 {state.maxStreak}</div>
-                  <div className="cert-stat-label">Best Streak</div>
-                </div>
-              </div>
-              <button className="btn btn-primary btn-lg" onClick={() => dispatch({ type: ACTIONS.RESET_SESSION })}>
-                Play Again 🎉
-              </button>
-            </div>
-          </div>
-        );
-      default:
-        return <IntroScreen onStart={() => navigateTo('wonder')} audioEnabled={state.audioEnabled} />;
+    case 'COMPLETE_SIM_STATION': {
+      const idx = action.payload;
+      const updated = [...state.simCompleted];
+      updated[idx] = true;
+      return { ...state, simCompleted: updated };
     }
-  };
+
+    case 'UPDATE_SCORE': {
+      const { xpDelta = 0, isCorrect, newBadges = [], worldIdx, stars, bossWon } = action.payload;
+
+      let nextStreak = state.streak;
+      let nextBest = state.bestStreak;
+      let nextCorrect = state.totalCorrect;
+      let nextAnswered = state.totalAnswered;
+      let nextBosses = state.bossesDefeated;
+
+      if (isCorrect !== undefined) {
+        if (isCorrect) {
+          nextStreak += 1;
+          nextBest = Math.max(nextBest, nextStreak);
+          nextCorrect += 1;
+        } else {
+          nextStreak = 0;
+        }
+        nextAnswered += 1;
+      }
+
+      if (bossWon) {
+        nextBosses += 1;
+      }
+
+      const nextResults = [...state.worldResults];
+      if (worldIdx !== undefined && stars !== undefined) {
+        nextResults[worldIdx] = Math.max(nextResults[worldIdx] || 0, stars);
+      }
+
+      return {
+        ...state,
+        xp: state.xp + xpDelta,
+        streak: nextStreak,
+        bestStreak: nextBest,
+        totalCorrect: nextCorrect,
+        totalAnswered: nextAnswered,
+        bossesDefeated: nextBosses,
+        worldResults: nextResults,
+        badges: Array.from(new Set([...state.badges, ...newBadges])),
+      };
+    }
+
+    case 'TOGGLE_AUDIO': {
+      const nextAudio = !state.audioEnabled;
+      setMuted(!nextAudio);
+      return { ...state, audioEnabled: nextAudio };
+    }
+
+    case 'COMPLETE_JOURNEY':
+      return {
+        ...state,
+        journeyComplete: true,
+        phase: 'celebration',
+      };
+
+    case 'RESET_SESSION':
+      return {
+        ...INITIAL_STATE,
+        audioEnabled: state.audioEnabled,
+      };
+
+    default:
+      return state;
+  }
+}
+
+export function App() {
+  const [state, dispatch] = useReducer(appReducer, INITIAL_STATE);
+  const [slideInfo, setSlideInfo] = useState(null);
+
+  useEffect(() => {
+    const newlyUnlocked = checkBadges({
+      totalCorrect: state.totalCorrect,
+      totalAnswered: state.totalAnswered,
+      streak: state.streak,
+      bestStreak: state.bestStreak,
+      simCompleted: state.simCompleted,
+      worldResults: state.worldResults,
+      bossesDefeated: state.bossesDefeated,
+      journeyComplete: state.journeyComplete,
+      badges: state.badges,
+    });
+    if (newlyUnlocked.length > 0) {
+      dispatch({
+        type: 'UPDATE_SCORE',
+        payload: { newBadges: newlyUnlocked.map((b) => b.id) },
+      });
+    }
+  }, [
+    state.totalCorrect,
+    state.totalAnswered,
+    state.streak,
+    state.bestStreak,
+    state.simCompleted,
+    state.worldResults,
+    state.bossesDefeated,
+    state.journeyComplete,
+    state.badges,
+  ]);
+
+  const totalStars = state.worldResults.reduce((a, b) => a + (b || 0), 0);
+  const hasProgress = state.xp > 0 || totalStars > 0 || state.badges.length > 0;
 
   return (
-    <>
-      <FloatingNumbers />
-      <div className="app-container">
-        
-        {/* Home Button */}
-        {showNav && (
-          <button className="home-btn" onClick={goHome}>
-            ⬤ Circle
-          </button>
+    <div className="app-container h-full w-full flex flex-col relative overflow-hidden">
+      {state.phase !== 'intro' && state.phase !== 'celebration' && (
+        <TopNav
+          phase={state.phase}
+          muted={!state.audioEnabled}
+          onToggleMute={() => dispatch({ type: 'TOGGLE_AUDIO' })}
+          onHome={() => dispatch({ type: 'RESET_SESSION' })}
+          onGoPhase={(p) => {
+            playClickSound();
+            dispatch({ type: 'SET_PHASE', payload: p });
+          }}
+          slideInfo={state.phase === 'story' ? slideInfo : null}
+          hasProgress={hasProgress}
+        />
+      )}
+
+      <main className="app-main flex-1 flex flex-col min-h-0 w-full overflow-hidden relative">
+        {state.phase === 'intro' && (
+          <IntroScreen
+            onBegin={() => {
+              playClickSound();
+              dispatch({ type: 'SET_PHASE', payload: 'wonder' });
+            }}
+          />
         )}
 
-        {/* Journey Bar */}
-        {showNav && (
-          <div className="journey-bar">
-            {PHASES.map((p, i) => {
-              const isActive = state.phase === p.id;
-              const isCompleted = state.phaseComplete[p.id];
-              const phaseIndex = PHASES.findIndex(ph => ph.id === state.phase);
-              const isFilled = i < phaseIndex;
-
-              return (
-                <React.Fragment key={p.id}>
-                  <div 
-                    className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
-                    onClick={() => {
-                      if (isCompleted || isActive) {
-                        navigateTo(p.id);
-                      }
-                    }}
-                    style={{ cursor: isCompleted || isActive ? 'pointer' : 'default' }}
-                  >
-                    <div className="journey-step-dot">
-                      {isCompleted ? '✓' : p.num}
-                    </div>
-                    <span className="journey-step-label">{p.label}</span>
-                  </div>
-                  {i < PHASES.length - 1 && (
-                    <div className={`journey-connector ${isFilled || isCompleted ? 'filled' : ''}`} />
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
+        {state.phase === 'wonder' && (
+          <WonderPhase
+            muted={!state.audioEnabled}
+            onNext={() => {
+              playClickSound();
+              dispatch({ type: 'SET_PHASE', payload: 'story' });
+            }}
+          />
         )}
 
-        {/* Audio Toggle */}
-        <button className="audio-toggle-btn" onClick={handleAudioToggle}>
-          {state.audioEnabled ? '🔊' : '🔇'}
-        </button>
+        {state.phase === 'story' && (
+          <StoryPhase
+            muted={!state.audioEnabled}
+            onDone={() => {
+              playClickSound();
+              dispatch({ type: 'SET_PHASE', payload: 'simulate' });
+            }}
+            onSlideChange={(current, total) => setSlideInfo({ current, total })}
+          />
+        )}
 
-        {/* Main Content */}
-        {renderPhase()}
-      </div>
-    </>
+        {state.phase === 'simulate' && (
+          <SimulatePhase
+            muted={!state.audioEnabled}
+            simCompleted={state.simCompleted}
+            onCompleteStation={(idx) => dispatch({ type: 'COMPLETE_SIM_STATION', payload: idx })}
+            onNext={() => {
+              playClickSound();
+              dispatch({ type: 'SET_PHASE', payload: 'practice' });
+            }}
+          />
+        )}
+
+        {state.phase === 'practice' && (
+          <PlayPhase
+            muted={!state.audioEnabled}
+            xp={state.xp}
+            streak={state.streak}
+            bestStreak={state.bestStreak}
+            totalCorrect={state.totalCorrect}
+            totalAnswered={state.totalAnswered}
+            simCompleted={state.simCompleted}
+            bossesDefeated={state.bossesDefeated}
+            badges={state.badges}
+            worldResults={state.worldResults}
+            onUpdateScore={(payload) => dispatch({ type: 'UPDATE_SCORE', payload })}
+            onGoReflect={() => {
+              playClickSound();
+              dispatch({ type: 'SET_PHASE', payload: 'reflect' });
+            }}
+          />
+        )}
+
+        {state.phase === 'reflect' && (
+          <ReflectPhase
+            xp={state.xp}
+            stars={totalStars}
+            bestStreak={state.bestStreak}
+            worldResults={state.worldResults}
+            muted={!state.audioEnabled}
+            onComplete={() => dispatch({ type: 'COMPLETE_JOURNEY' })}
+          />
+        )}
+
+        {state.phase === 'celebration' && (
+          <CelebrationScreen
+            xp={state.xp}
+            stars={totalStars}
+            bestStreak={state.bestStreak}
+            onRestart={() => dispatch({ type: 'RESET_SESSION' })}
+          />
+        )}
+      </main>
+    </div>
   );
 }
 

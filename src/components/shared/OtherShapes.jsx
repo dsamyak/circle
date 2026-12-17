@@ -1,5 +1,3 @@
-import React from 'react';
-
 // Distractor Shapes used across the application
 
 export const SquareSVG = ({ size = 100, fill = '#FF8A50', stroke = '#E64A19', strokeWidth = 3 }) => (

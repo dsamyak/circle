@@ -1,5 +1,5 @@
 /**
- * Complete Question Bank - Expanded for variety
+ * Complete Grade 1 Circle Geometry Question Bank (150 audited questions across 10 worlds)
  */
 const questionBank = [
   {
@@ -7,7 +7,7 @@ const questionBank = [
     "type": "yes_no",
     "world": 0,
     "difficulty": 1,
-    "questionText": "The robot found a rectangle. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "rectangle",
     "isCircle": false,
@@ -18,7 +18,8 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a rectangle."
+    "explanation": "No! That is a rectangle.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_2",
@@ -36,14 +37,15 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_3",
     "type": "yes_no",
     "world": 1,
     "difficulty": 1,
-    "questionText": "The robot found a rectangle. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "rectangle",
     "isCircle": false,
@@ -54,14 +56,15 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a rectangle."
+    "explanation": "No! That is a rectangle.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_4",
     "type": "yes_no",
     "world": 2,
     "difficulty": 1,
-    "questionText": "The robot found a triangle. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "triangle",
     "isCircle": false,
@@ -72,14 +75,15 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a triangle."
+    "explanation": "No! That is a triangle.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_5",
     "type": "yes_no",
     "world": 2,
     "difficulty": 2,
-    "questionText": "The robot found a oval. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "oval",
     "isCircle": false,
@@ -90,7 +94,8 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a oval."
+    "explanation": "No! That is an oval.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_6",
@@ -108,14 +113,15 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_7",
     "type": "yes_no",
     "world": 4,
     "difficulty": 2,
-    "questionText": "The robot found a oval. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "oval",
     "isCircle": false,
@@ -126,7 +132,8 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a oval."
+    "explanation": "No! That is an oval.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_8",
@@ -144,7 +151,8 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_9",
@@ -162,7 +170,8 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_10",
@@ -180,7 +189,8 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_11",
@@ -198,14 +208,15 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_12",
     "type": "yes_no",
     "world": 7,
     "difficulty": 3,
-    "questionText": "The robot found a oval. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "oval",
     "isCircle": false,
@@ -216,14 +227,15 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a oval."
+    "explanation": "No! That is an oval.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_13",
     "type": "yes_no",
     "world": 8,
     "difficulty": 3,
-    "questionText": "The robot found a triangle. Is this shape a circle?",
+    "questionText": "The robot found this mystery shape. Is it a circle?",
     "visual": "single_shape",
     "targetShape": "triangle",
     "isCircle": false,
@@ -234,7 +246,8 @@ const questionBank = [
     "correctAnswer": "No",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "Look at the corners or stretched sides!",
-    "explanation": "No! That is a triangle."
+    "explanation": "No! That is a triangle.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_14",
@@ -252,7 +265,8 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q1_15",
@@ -270,7 +284,8 @@ const questionBank = [
     "correctAnswer": "Yes",
     "hint1": "Circles are perfectly round with no corners.",
     "hint2": "It has no corners!",
-    "explanation": "Yes! It is perfectly round."
+    "explanation": "Yes! It is perfectly round.",
+    "category": "Circle Check"
   },
   {
     "id": "Q2_1",
@@ -289,7 +304,8 @@ const questionBank = [
     "correctAnswer": "Square",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a square!"
+    "explanation": "It is a square!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_2",
@@ -308,7 +324,8 @@ const questionBank = [
     "correctAnswer": "Square",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a square!"
+    "explanation": "It is a square!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_3",
@@ -327,7 +344,8 @@ const questionBank = [
     "correctAnswer": "Rectangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a rectangle!"
+    "explanation": "It is a rectangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_4",
@@ -346,7 +364,8 @@ const questionBank = [
     "correctAnswer": "Triangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a triangle!"
+    "explanation": "It is a triangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_5",
@@ -365,7 +384,8 @@ const questionBank = [
     "correctAnswer": "Semicircle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a semicircle!"
+    "explanation": "It is a semicircle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_6",
@@ -384,7 +404,8 @@ const questionBank = [
     "correctAnswer": "Square",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a square!"
+    "explanation": "It is a square!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_7",
@@ -403,7 +424,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's perfectly round!",
-    "explanation": "It is a circle!"
+    "explanation": "It is a circle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_8",
@@ -422,7 +444,8 @@ const questionBank = [
     "correctAnswer": "Oval",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a oval!"
+    "explanation": "It is an oval!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_9",
@@ -441,7 +464,8 @@ const questionBank = [
     "correctAnswer": "Square",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a square!"
+    "explanation": "It is a square!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_10",
@@ -460,7 +484,8 @@ const questionBank = [
     "correctAnswer": "Triangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a triangle!"
+    "explanation": "It is a triangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_11",
@@ -479,7 +504,8 @@ const questionBank = [
     "correctAnswer": "Rectangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a rectangle!"
+    "explanation": "It is a rectangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_12",
@@ -498,7 +524,8 @@ const questionBank = [
     "correctAnswer": "Semicircle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a semicircle!"
+    "explanation": "It is a semicircle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_13",
@@ -517,7 +544,8 @@ const questionBank = [
     "correctAnswer": "Triangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a triangle!"
+    "explanation": "It is a triangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_14",
@@ -536,7 +564,8 @@ const questionBank = [
     "correctAnswer": "Rectangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a rectangle!"
+    "explanation": "It is a rectangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q2_15",
@@ -555,7 +584,8 @@ const questionBank = [
     "correctAnswer": "Rectangle",
     "hint1": "Count the sides and corners.",
     "hint2": "It's not a circle.",
-    "explanation": "It is a rectangle!"
+    "explanation": "It is a rectangle!",
+    "category": "Shape Naming"
   },
   {
     "id": "Q3_1",
@@ -574,7 +604,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_2",
@@ -593,7 +624,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_3",
@@ -612,7 +644,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_4",
@@ -631,7 +664,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_5",
@@ -650,7 +684,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Only one is perfectly round.",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is Circle. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is Circle. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_6",
@@ -669,7 +704,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_7",
@@ -688,7 +724,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_8",
@@ -707,7 +744,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_9",
@@ -726,7 +764,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_10",
@@ -745,7 +784,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_11",
@@ -764,7 +804,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_12",
@@ -783,7 +824,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "One continuous loop!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 1. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_13",
@@ -802,7 +844,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_14",
@@ -821,7 +864,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q3_15",
@@ -840,7 +884,8 @@ const questionBank = [
     "correctAnswer": 0,
     "hint1": "Smooth and round!",
     "hint2": "Think about perfectly round shapes.",
-    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners."
+    "explanation": "The answer is 0. Circles have 1 curved side and 0 corners.",
+    "category": "Corners & Sides"
   },
   {
     "id": "Q4_1",
@@ -858,7 +903,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_2",
@@ -876,7 +922,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_3",
@@ -894,7 +941,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_4",
@@ -912,7 +960,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_5",
@@ -930,7 +979,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_6",
@@ -948,7 +998,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_7",
@@ -966,7 +1017,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_8",
@@ -984,7 +1036,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_9",
@@ -1002,7 +1055,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_10",
@@ -1020,7 +1074,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_11",
@@ -1038,7 +1093,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_12",
@@ -1056,7 +1112,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_13",
@@ -1074,7 +1131,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_14",
@@ -1092,7 +1150,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q4_15",
@@ -1110,7 +1169,8 @@ const questionBank = [
     "correctAnswer": "circle",
     "hint1": "Look for the perfectly round one.",
     "hint2": "No corners!",
-    "explanation": "The circle is perfectly round!"
+    "explanation": "The circle is perfectly round!",
+    "category": "Spot the Circle"
   },
   {
     "id": "Q5_1",
@@ -1128,7 +1188,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_2",
@@ -1146,7 +1207,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_3",
@@ -1164,7 +1226,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_4",
@@ -1182,7 +1245,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_5",
@@ -1200,7 +1264,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_6",
@@ -1218,7 +1283,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_7",
@@ -1236,7 +1302,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_8",
@@ -1254,7 +1321,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_9",
@@ -1272,7 +1340,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_10",
@@ -1290,7 +1359,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_11",
@@ -1308,7 +1378,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_12",
@@ -1326,7 +1397,8 @@ const questionBank = [
     "correctAnswer": "🪙 Gold Coin",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for perfectly round objects.",
-    "explanation": "🪙 Gold Coin is round!"
+    "explanation": "🪙 Gold Coin is round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_13",
@@ -1344,7 +1416,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_14",
@@ -1362,7 +1435,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q5_15",
@@ -1380,7 +1454,8 @@ const questionBank = [
     "correctAnswer": "🍕 Pizza Slice",
     "hint1": "Think about the shape in real life.",
     "hint2": "Look for corners.",
-    "explanation": "🍕 Pizza Slice is not round!"
+    "explanation": "🍕 Pizza Slice is not round!",
+    "category": "Real-World Circles"
   },
   {
     "id": "Q6_1",
@@ -1404,7 +1479,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 1 circles!"
+    "explanation": "There is 1 circle!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_2",
@@ -1429,7 +1505,8 @@ const questionBank = [
     "correctAnswer": 4,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 4 circles!"
+    "explanation": "There are 4 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_3",
@@ -1454,7 +1531,8 @@ const questionBank = [
     "correctAnswer": 3,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 3 circles!"
+    "explanation": "There are 3 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_4",
@@ -1480,7 +1558,8 @@ const questionBank = [
     "correctAnswer": 4,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 4 circles!"
+    "explanation": "There are 4 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_5",
@@ -1506,7 +1585,8 @@ const questionBank = [
     "correctAnswer": 3,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 3 circles!"
+    "explanation": "There are 3 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_6",
@@ -1530,7 +1610,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_7",
@@ -1554,7 +1635,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_8",
@@ -1578,7 +1660,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_9",
@@ -1603,7 +1686,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_10",
@@ -1627,7 +1711,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_11",
@@ -1652,7 +1737,8 @@ const questionBank = [
     "correctAnswer": 1,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 1 circles!"
+    "explanation": "There is 1 circle!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_12",
@@ -1677,7 +1763,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_13",
@@ -1701,7 +1788,8 @@ const questionBank = [
     "correctAnswer": 2,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 2 circles!"
+    "explanation": "There are 2 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_14",
@@ -1726,7 +1814,8 @@ const questionBank = [
     "correctAnswer": 3,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 3 circles!"
+    "explanation": "There are 3 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q6_15",
@@ -1750,7 +1839,8 @@ const questionBank = [
     "correctAnswer": 3,
     "hint1": "Count ONLY the perfectly round shapes.",
     "hint2": "Ovals and semi-circles do not count!",
-    "explanation": "There are 3 circles!"
+    "explanation": "There are 3 circles!",
+    "category": "Count the Circles"
   },
   {
     "id": "Q7_1",
@@ -1766,7 +1856,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_2",
@@ -1782,7 +1873,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_3",
@@ -1798,7 +1890,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_4",
@@ -1814,7 +1907,8 @@ const questionBank = [
     "correctAnswer": "True",
     "hint1": "Think carefully!",
     "hint2": "It is a fact!",
-    "explanation": "The statement is True!"
+    "explanation": "The statement is True!",
+    "category": "True or False"
   },
   {
     "id": "Q7_5",
@@ -1830,7 +1924,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_6",
@@ -1846,7 +1941,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_7",
@@ -1862,7 +1958,8 @@ const questionBank = [
     "correctAnswer": "True",
     "hint1": "Think carefully!",
     "hint2": "It is a fact!",
-    "explanation": "The statement is True!"
+    "explanation": "The statement is True!",
+    "category": "True or False"
   },
   {
     "id": "Q7_8",
@@ -1878,7 +1975,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_9",
@@ -1894,7 +1992,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_10",
@@ -1910,7 +2009,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_11",
@@ -1926,7 +2026,8 @@ const questionBank = [
     "correctAnswer": "True",
     "hint1": "Think carefully!",
     "hint2": "It is a fact!",
-    "explanation": "The statement is True!"
+    "explanation": "The statement is True!",
+    "category": "True or False"
   },
   {
     "id": "Q7_12",
@@ -1942,7 +2043,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_13",
@@ -1958,7 +2060,8 @@ const questionBank = [
     "correctAnswer": "False",
     "hint1": "Think carefully!",
     "hint2": "It's a trick!",
-    "explanation": "The statement is False!"
+    "explanation": "The statement is False!",
+    "category": "True or False"
   },
   {
     "id": "Q7_14",
@@ -1974,7 +2077,8 @@ const questionBank = [
     "correctAnswer": "True",
     "hint1": "Think carefully!",
     "hint2": "It is a fact!",
-    "explanation": "The statement is True!"
+    "explanation": "The statement is True!",
+    "category": "True or False"
   },
   {
     "id": "Q7_15",
@@ -1990,277 +2094,293 @@ const questionBank = [
     "correctAnswer": "True",
     "hint1": "Think carefully!",
     "hint2": "It is a fact!",
-    "explanation": "The statement is True!"
+    "explanation": "The statement is True!",
+    "category": "True or False"
   },
   {
     "id": "Q8_1",
     "type": "odd_one_out",
     "world": 0,
     "difficulty": 1,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are shaped like circles! Which object does NOT belong?",
+    "visual": "real_objects",
     "options": [
-      "square",
-      "square",
-      "square",
-      "circle"
+      "🪙 Gold Coin",
+      "⏰ Wall Clock",
+      "🍕 Whole Pizza",
+      "📕 Story Book"
     ],
-    "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "correctAnswer": "📕 Story Book",
+    "hint1": "Look for the object with straight edges and corners.",
+    "hint2": "Coins, clocks, and whole pizzas are round!",
+    "explanation": "The Story Book is the odd one out because it is a rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_2",
     "type": "odd_one_out",
     "world": 0,
     "difficulty": 1,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are round like circles! Which one has 4 straight sides?",
+    "visual": "real_objects",
     "options": [
-      "circle",
-      "square",
-      "circle",
-      "circle"
+      "🚲 Bike Wheel",
+      "🍪 Round Cookie",
+      "🚪 Door",
+      "🍽️ Noodle Plate"
     ],
-    "correctAnswer": "square",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The square is the odd one out!"
+    "correctAnswer": "🚪 Door",
+    "hint1": "Wheels, cookies, and plates are circles.",
+    "hint2": "Which object has 4 corners?",
+    "explanation": "The Door is the odd one out because it is a tall rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_3",
     "type": "odd_one_out",
     "world": 1,
     "difficulty": 1,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have straight flat sides! Which shape has NO straight sides?",
     "visual": "shapes_mcq",
     "options": [
-      "rectangle",
-      "rectangle",
-      "rectangle",
-      "circle"
+      "triangle",
+      "square",
+      "circle",
+      "rectangle"
     ],
     "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "hint1": "Straight sides meet at sharp corners.",
+    "hint2": "Find the smooth, round shape!",
+    "explanation": "The circle has 1 smooth curved line and no straight sides!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_4",
     "type": "odd_one_out",
     "world": 2,
     "difficulty": 1,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have pointy corners, and one has ZERO corners! Which one does NOT belong?",
     "visual": "shapes_mcq",
     "options": [
       "square",
-      "square",
-      "square",
+      "triangle",
+      "rectangle",
       "circle"
     ],
     "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "hint1": "Count the pointy corners on each shape.",
+    "hint2": "Only one shape is completely round with 0 corners!",
+    "explanation": "The circle is the odd one out because it has 0 corners while squares, triangles, and rectangles have corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_5",
     "type": "odd_one_out",
     "world": 2,
     "difficulty": 2,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are shaped like circles! Which object does NOT belong?",
+    "visual": "real_objects",
     "options": [
-      "circle",
-      "circle",
-      "rectangle",
-      "circle"
+      "🪙 Gold Coin",
+      "⏰ Wall Clock",
+      "🍕 Whole Pizza",
+      "📕 Story Book"
     ],
-    "correctAnswer": "rectangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The rectangle is the odd one out!"
+    "correctAnswer": "📕 Story Book",
+    "hint1": "Look for the object with straight edges and corners.",
+    "hint2": "Coins, clocks, and whole pizzas are round!",
+    "explanation": "The Story Book is the odd one out because it is a rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_6",
     "type": "odd_one_out",
     "world": 3,
     "difficulty": 2,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are round like circles! Which one has 4 straight sides?",
+    "visual": "real_objects",
     "options": [
-      "circle",
-      "circle",
-      "rectangle",
-      "circle"
+      "🚲 Bike Wheel",
+      "🍪 Round Cookie",
+      "🚪 Door",
+      "🍽️ Noodle Plate"
     ],
-    "correctAnswer": "rectangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The rectangle is the odd one out!"
+    "correctAnswer": "🚪 Door",
+    "hint1": "Wheels, cookies, and plates are circles.",
+    "hint2": "Which object has 4 corners?",
+    "explanation": "The Door is the odd one out because it is a tall rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_7",
     "type": "odd_one_out",
     "world": 4,
     "difficulty": 2,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have straight flat sides! Which shape has NO straight sides?",
     "visual": "shapes_mcq",
     "options": [
-      "circle",
-      "circle",
+      "triangle",
+      "square",
       "circle",
       "rectangle"
     ],
-    "correctAnswer": "rectangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The rectangle is the odd one out!"
+    "correctAnswer": "circle",
+    "hint1": "Straight sides meet at sharp corners.",
+    "hint2": "Find the smooth, round shape!",
+    "explanation": "The circle has 1 smooth curved line and no straight sides!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_8",
     "type": "odd_one_out",
     "world": 4,
     "difficulty": 2,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have pointy corners, and one has ZERO corners! Which one does NOT belong?",
     "visual": "shapes_mcq",
     "options": [
       "square",
-      "square",
-      "square",
+      "triangle",
+      "rectangle",
       "circle"
     ],
     "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "hint1": "Count the pointy corners on each shape.",
+    "hint2": "Only one shape is completely round with 0 corners!",
+    "explanation": "The circle is the odd one out because it has 0 corners while squares, triangles, and rectangles have corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_9",
     "type": "odd_one_out",
     "world": 5,
     "difficulty": 2,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are shaped like circles! Which object does NOT belong?",
+    "visual": "real_objects",
     "options": [
-      "triangle",
-      "circle",
-      "circle",
-      "circle"
+      "🪙 Gold Coin",
+      "⏰ Wall Clock",
+      "🍕 Whole Pizza",
+      "📕 Story Book"
     ],
-    "correctAnswer": "triangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The triangle is the odd one out!"
+    "correctAnswer": "📕 Story Book",
+    "hint1": "Look for the object with straight edges and corners.",
+    "hint2": "Coins, clocks, and whole pizzas are round!",
+    "explanation": "The Story Book is the odd one out because it is a rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_10",
     "type": "odd_one_out",
     "world": 6,
     "difficulty": 3,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are round like circles! Which one has 4 straight sides?",
+    "visual": "real_objects",
     "options": [
-      "triangle",
-      "circle",
-      "circle",
-      "circle"
+      "🚲 Bike Wheel",
+      "🍪 Round Cookie",
+      "🚪 Door",
+      "🍽️ Noodle Plate"
     ],
-    "correctAnswer": "triangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The triangle is the odd one out!"
+    "correctAnswer": "🚪 Door",
+    "hint1": "Wheels, cookies, and plates are circles.",
+    "hint2": "Which object has 4 corners?",
+    "explanation": "The Door is the odd one out because it is a tall rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_11",
     "type": "odd_one_out",
     "world": 6,
     "difficulty": 3,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have straight flat sides! Which shape has NO straight sides?",
     "visual": "shapes_mcq",
     "options": [
-      "circle",
       "triangle",
+      "square",
       "circle",
-      "circle"
+      "rectangle"
     ],
-    "correctAnswer": "triangle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The triangle is the odd one out!"
+    "correctAnswer": "circle",
+    "hint1": "Straight sides meet at sharp corners.",
+    "hint2": "Find the smooth, round shape!",
+    "explanation": "The circle has 1 smooth curved line and no straight sides!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_12",
     "type": "odd_one_out",
     "world": 7,
     "difficulty": 3,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have pointy corners, and one has ZERO corners! Which one does NOT belong?",
     "visual": "shapes_mcq",
     "options": [
+      "square",
+      "triangle",
       "rectangle",
-      "rectangle",
-      "circle",
-      "rectangle"
+      "circle"
     ],
     "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "hint1": "Count the pointy corners on each shape.",
+    "hint2": "Only one shape is completely round with 0 corners!",
+    "explanation": "The circle is the odd one out because it has 0 corners while squares, triangles, and rectangles have corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_13",
     "type": "odd_one_out",
     "world": 8,
     "difficulty": 3,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are shaped like circles! Which object does NOT belong?",
+    "visual": "real_objects",
     "options": [
-      "circle",
-      "triangle",
-      "triangle",
-      "triangle"
+      "🪙 Gold Coin",
+      "⏰ Wall Clock",
+      "🍕 Whole Pizza",
+      "📕 Story Book"
     ],
-    "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "correctAnswer": "📕 Story Book",
+    "hint1": "Look for the object with straight edges and corners.",
+    "hint2": "Coins, clocks, and whole pizzas are round!",
+    "explanation": "The Story Book is the odd one out because it is a rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_14",
     "type": "odd_one_out",
     "world": 8,
     "difficulty": 3,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
-    "visual": "shapes_mcq",
+    "questionText": "Three objects are round like circles! Which one has 4 straight sides?",
+    "visual": "real_objects",
     "options": [
-      "rectangle",
-      "rectangle",
-      "rectangle",
-      "circle"
+      "🚲 Bike Wheel",
+      "🍪 Round Cookie",
+      "🚪 Door",
+      "🍽️ Noodle Plate"
     ],
-    "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "correctAnswer": "🚪 Door",
+    "hint1": "Wheels, cookies, and plates are circles.",
+    "hint2": "Which object has 4 corners?",
+    "explanation": "The Door is the odd one out because it is a tall rectangle with 4 corners!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q8_15",
     "type": "odd_one_out",
     "world": 9,
     "difficulty": 4,
-    "questionText": "The robot's scanner detected an odd shape! Which one doesn't belong?",
+    "questionText": "Three shapes have straight flat sides! Which shape has NO straight sides?",
     "visual": "shapes_mcq",
     "options": [
-      "rectangle",
+      "triangle",
+      "square",
       "circle",
-      "rectangle",
       "rectangle"
     ],
     "correctAnswer": "circle",
-    "hint1": "Three shapes are the same kind.",
-    "hint2": "Find the one that is different.",
-    "explanation": "The circle is the odd one out!"
+    "hint1": "Straight sides meet at sharp corners.",
+    "hint2": "Find the smooth, round shape!",
+    "explanation": "The circle has 1 smooth curved line and no straight sides!",
+    "category": "Odd One Out"
   },
   {
     "id": "Q9_1",
@@ -2274,7 +2394,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2285,7 +2406,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_2",
@@ -2299,7 +2421,8 @@ const questionBank = [
       "square",
       "circle",
       "square",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2310,7 +2433,8 @@ const questionBank = [
     "correctAnswer": "square",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, square...",
-    "explanation": "The next shape is square!"
+    "explanation": "The next shape is square!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_3",
@@ -2324,7 +2448,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2335,7 +2460,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_4",
@@ -2349,7 +2475,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2360,7 +2487,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_5",
@@ -2374,7 +2502,8 @@ const questionBank = [
       "square",
       "circle",
       "square",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2385,7 +2514,8 @@ const questionBank = [
     "correctAnswer": "square",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, square...",
-    "explanation": "The next shape is square!"
+    "explanation": "The next shape is square!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_6",
@@ -2399,7 +2529,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2410,7 +2541,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_7",
@@ -2424,7 +2556,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2435,7 +2568,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_8",
@@ -2449,7 +2583,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2460,7 +2595,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_9",
@@ -2474,7 +2610,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2485,7 +2622,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_10",
@@ -2499,7 +2637,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2510,7 +2649,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_11",
@@ -2524,7 +2664,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2535,7 +2676,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_12",
@@ -2549,7 +2691,8 @@ const questionBank = [
       "square",
       "circle",
       "square",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2560,7 +2703,8 @@ const questionBank = [
     "correctAnswer": "square",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, square...",
-    "explanation": "The next shape is square!"
+    "explanation": "The next shape is square!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_13",
@@ -2574,7 +2718,8 @@ const questionBank = [
       "rectangle",
       "circle",
       "rectangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2585,7 +2730,8 @@ const questionBank = [
     "correctAnswer": "rectangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, rectangle...",
-    "explanation": "The next shape is rectangle!"
+    "explanation": "The next shape is rectangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_14",
@@ -2599,7 +2745,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2610,7 +2757,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q9_15",
@@ -2624,7 +2772,8 @@ const questionBank = [
       "triangle",
       "circle",
       "triangle",
-      "circle"
+      "circle",
+      "?"
     ],
     "options": [
       "circle",
@@ -2635,7 +2784,8 @@ const questionBank = [
     "correctAnswer": "triangle",
     "hint1": "Look at how it repeats.",
     "hint2": "It goes circle, triangle...",
-    "explanation": "The next shape is triangle!"
+    "explanation": "The next shape is triangle!",
+    "category": "Shape Patterns"
   },
   {
     "id": "Q10_1",
@@ -2653,7 +2803,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_2",
@@ -2671,7 +2822,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_3",
@@ -2689,7 +2841,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_4",
@@ -2707,7 +2860,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_5",
@@ -2725,7 +2879,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_6",
@@ -2743,7 +2898,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_7",
@@ -2761,7 +2917,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_8",
@@ -2779,7 +2936,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_9",
@@ -2797,7 +2955,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_10",
@@ -2815,7 +2974,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_11",
@@ -2833,7 +2993,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_12",
@@ -2851,7 +3012,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_13",
@@ -2869,7 +3031,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_14",
@@ -2887,7 +3050,8 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   },
   {
     "id": "Q10_15",
@@ -2905,7 +3069,42 @@ const questionBank = [
     "correctAnswer": "Circle",
     "hint1": "Think about the properties mentioned.",
     "hint2": "Perfectly round means...",
-    "explanation": "It's a Circle!"
+    "explanation": "It's a Circle!",
+    "category": "Circle Riddles"
   }
 ];
+
+function shuffleList(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const MODE_COUNTS = {
+  guided: 5,
+  independent: 10,
+  timed: 8,
+  boss: 5,
+};
+
+export function generateSession(worldIdx, modeId = 'independent') {
+  const count = MODE_COUNTS[modeId] || 10;
+  let pool = worldIdx === 9
+    ? shuffleList(questionBank)
+    : shuffleList(questionBank.filter((q) => q.world === worldIdx));
+
+  if (pool.length < count) {
+    const extra = shuffleList(questionBank.filter((q) => q.world !== worldIdx));
+    pool = [...pool, ...extra];
+  }
+
+  return pool.slice(0, count).map((q) => ({
+    ...q,
+    options: q.type === 'yes_no' || q.type === 'true_false' ? q.options : shuffleList(q.options),
+  }));
+}
+
 export default questionBank;

@@ -1,28 +1,20 @@
-/**
- * Calculate XP earned for an answer.
- * First try: 10 XP | Second try: 7 XP | With hint: 5 XP
- * Streak bonus: +5 XP when streak >= 5
- */
-export function calcXP(attemptNumber, hintsUsed, streak) {
-  const base = attemptNumber === 1 ? 10 : hintsUsed > 0 ? 5 : 7;
-  const streakBonus = streak >= 5 ? 5 : 0;
-  return base + streakBonus;
-}
-
-/**
- * Star rating for a world (10 questions each).
- * 9-10 correct → 3 stars | 7-8 → 2 stars | 6 → 1 star | <6 → 0
- */
-export function calcStars(correct, total = 10) {
+export function calcStars(correct) {
   if (correct >= 9) return 3;
   if (correct >= 7) return 2;
-  if (correct >= 6) return 1;
+  if (correct >= 5) return 1;
   return 0;
 }
 
-/**
- * A world unlocks when the previous world scored >= 6/10.
- */
-export function canUnlockNextWorld(worldScore) {
-  return worldScore !== null && worldScore >= 6;
+export function calcStarsNormalised(correct, total) {
+  if (!total || total <= 0) return 0;
+  const scaled = Math.round((correct / total) * 10);
+  return calcStars(scaled);
+}
+
+export function calcXP({ attempts = 1, hintsUsed = 0, streak = 0 } = {}) {
+  let xp = 10;
+  if (attempts > 1) xp = Math.max(3, xp - (attempts - 1) * 3);
+  if (hintsUsed > 0) xp = Math.max(3, xp - hintsUsed * 2);
+  const streakBonus = Math.min(10, Math.floor(streak / 2) * 2);
+  return xp + streakBonus;
 }

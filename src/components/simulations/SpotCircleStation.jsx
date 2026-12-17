@@ -1,210 +1,319 @@
-import React, { useState, useEffect, useRef } from 'react';
-import Mascot from '../shared/Mascot';
-import { narrate, stopAudio } from '../../utils/audio';
-import { simulateNarrationC, spotFoundNarration, spotWrongNarration, spotCompleteNarration } from '../../utils/narration';
+// src/components/simulations/SpotCircleStation.jsx
+import { useState } from 'react';
+import { narrate, playClickSound, playCorrectChime, playWrongBuzz } from '../../utils/audio.js';
+import { spotFoundNarration, spotWrongNarration, spotCompleteNarration } from '../../utils/narration.js';
 
-// Circle objects in the classroom scene
-const CIRCLE_OBJECTS = [
-  { id: 'clock', cx: 420, cy: 80, r: 40, label: 'clock face', emoji: '⏰' },
-  { id: 'doorknob', cx: 580, cy: 290, r: 22, label: 'door knob', emoji: '🔘' },
-  { id: 'cup_top', cx: 150, cy: 340, r: 24, label: 'cup opening', emoji: '☕' },
-  { id: 'coin', cx: 230, cy: 410, r: 18, label: 'coin on desk', emoji: '🪙' },
-  { id: 'ball', cx: 60, cy: 460, r: 30, label: 'ball on floor', emoji: '⚽' },
-  { id: 'wheel', cx: 500, cy: 470, r: 26, label: 'toy car wheel', emoji: '🛞' },
+// Exact 1344x756 pixel coordinates calibrated directly to /assets/images/spot_circle_scene.jpg
+const SCENE_W = 1344;
+const SCENE_H = 756;
+
+const CIRCLE_TARGETS = [
+  { id: 'clock', cx: 433, cy: 199, r: 53, label: 'Wall Clock', emoji: '⏰' },
+  { id: 'drum', cx: 930, cy: 285, r: 62, label: 'Hanging Drum', emoji: '🥁' },
+  { id: 'ball', cx: 260, cy: 595, r: 54, label: 'Soccer Ball', emoji: '⚽' },
+  { id: 'coin', cx: 634, cy: 458, r: 41, label: 'Gold Star Coin', emoji: '🪙' },
+  { id: 'yoyo', cx: 790, cy: 460, r: 40, label: 'Red Yo-Yo', emoji: '🪀' },
+  { id: 'wheel', cx: 1140, cy: 560, r: 59, label: 'Steering Wheel', emoji: '🛞' },
 ];
 
-const SpotCircleStation = ({ onComplete, audioEnabled }) => {
-  const [foundCircles, setFoundCircles] = useState([]);
-  const [lastTap, setLastTap] = useState(null); // 'found'|'wrong'|null
-  const [lastLabel, setLastLabel] = useState('');
-  const [complete, setComplete] = useState(false);
-  const narrated = useRef(false);
+// Specific real-world non-circular distractors for rich feedback
+const DISTRACTORS = [
+  {
+    id: 'window',
+    x1: 74, y1: 63, x2: 348, y2: 430,
+    msg: 'The window is a RECTANGLE — look at its 4 straight sides and 4 corners!',
+  },
+  {
+    id: 'chalkboard',
+    x1: 521, y1: 129, x2: 823, y2: 357,
+    msg: 'The chalkboard is a RECTANGLE with 4 pointy corners!',
+  },
+  {
+    id: 'bookshelf',
+    x1: 1034, y1: 112, x2: 1277, y2: 394,
+    msg: 'The bookshelf, books, and boxes have straight sides and corners!',
+  },
+  {
+    id: 'tri_table',
+    x1: 665, y1: 445, x2: 744, y2: 506,
+    msg: 'That wooden wedge is a TRIANGLE — count its 3 sharp corners!',
+  },
+  {
+    id: 'tri_floor_left',
+    x1: 245, y1: 665, x2: 335, y2: 735,
+    msg: 'That wooden block is a TRIANGLE with 3 pointy corners!',
+  },
+  {
+    id: 'tri_floor_right',
+    x1: 730, y1: 670, x2: 825, y2: 735,
+    msg: 'That wooden block is a TRIANGLE — not a round circle!',
+  },
+  {
+    id: 'cubes_table',
+    x1: 520, y1: 442, x2: 598, y2: 506,
+    msg: 'Those colorful cubes have SQUARE faces with 4 corners!',
+  },
+  {
+    id: 'cubes_floor',
+    x1: 320, y1: 625, x2: 605, y2: 735,
+    msg: 'Those colorful building blocks have flat square sides and corners!',
+  },
+];
 
-  useEffect(() => {
-    if (!narrated.current) {
-      narrated.current = true;
-      narrate(simulateNarrationC(), audioEnabled);
-    }
-  }, [audioEnabled]);
+const SpotCircleStation = ({ onComplete, onGoNextStation, audioEnabled = true }) => {
+  const [foundIds, setFoundIds] = useState([]);
+  const [tapFeedback, setTapFeedback] = useState(null); // { ok, msg, x, y }
+  const [hintTargetId, setHintTargetId] = useState(null);
+  const [complete, setComplete] = useState(false);
 
   const handleSceneClick = (e) => {
     if (complete) return;
 
     const svg = e.currentTarget;
     const rect = svg.getBoundingClientRect();
-    const scaleX = 640 / rect.width;
-    const scaleY = 520 / rect.height;
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
+    const x = ((e.clientX - rect.left) / rect.width) * SCENE_W;
+    const y = ((e.clientY - rect.top) / rect.height) * SCENE_H;
 
-    const hit = CIRCLE_OBJECTS.find(obj => {
+    // Check unfound circles first
+    const hit = CIRCLE_TARGETS.find((obj) => {
       const dist = Math.hypot(x - obj.cx, y - obj.cy);
-      return dist <= obj.r * 2 && !foundCircles.includes(obj.id);
+      return dist <= obj.r * 1.15 && !foundIds.includes(obj.id);
     });
 
     if (hit) {
-      const newFound = [...foundCircles, hit.id];
-      setFoundCircles(newFound);
-      setLastTap('found');
-      setLastLabel(hit.label);
-      narrate(spotFoundNarration(hit.label), audioEnabled);
+      playCorrectChime();
+      const nextFound = [...foundIds, hit.id];
+      setFoundIds(nextFound);
+      setHintTargetId(null);
+      setTapFeedback({
+        ok: true,
+        msg: `Great spotting! You found the ${hit.label} (${nextFound.length}/6)!`,
+        x: hit.cx,
+        y: hit.cy,
+      });
 
-      if (newFound.length === CIRCLE_OBJECTS.length) {
+      if (nextFound.length === CIRCLE_TARGETS.length) {
         setComplete(true);
-        setTimeout(() => {
-          narrate(spotCompleteNarration(), audioEnabled);
-          setTimeout(() => onComplete(), 2000);
-        }, 800);
+        if (audioEnabled) narrate(spotCompleteNarration(), true);
+        onComplete?.();
+      } else if (audioEnabled) {
+        narrate(spotFoundNarration(), true);
       }
-    } else {
-      setLastTap('wrong');
-      setLastLabel('');
-      narrate(spotWrongNarration(), audioEnabled);
+      return;
     }
 
-    setTimeout(() => setLastTap(null), 1500);
+    // Check if user tapped an already-found circle
+    const already = CIRCLE_TARGETS.find(
+      (obj) => Math.hypot(x - obj.cx, y - obj.cy) <= obj.r * 1.15 && foundIds.includes(obj.id)
+    );
+    if (already) {
+      playClickSound();
+      setTapFeedback({
+        ok: true,
+        msg: `You already found the ${already.label}! Look for the remaining circles.`,
+        x: already.cx,
+        y: already.cy,
+      });
+      return;
+    }
+
+    // Check specific distractor for tailored educational clue
+    playWrongBuzz();
+    const distractor = DISTRACTORS.find(
+      (d) => x >= d.x1 && x <= d.x2 && y >= d.y1 && y <= d.y2
+    );
+    setTapFeedback({
+      ok: false,
+      msg: distractor
+        ? distractor.msg
+        : 'Look closely — that spot has flat edges or empty wall! Tap a perfectly round object.',
+      x,
+      y,
+    });
+    if (audioEnabled) narrate(spotWrongNarration(), true);
+  };
+
+  const handleClue = () => {
+    playClickSound();
+    const remaining = CIRCLE_TARGETS.filter((c) => !foundIds.includes(c.id));
+    if (remaining.length > 0) {
+      setHintTargetId(remaining[0].id);
+      setTapFeedback({
+        ok: true,
+        msg: `Clue: Look for the glowing ring near the ${remaining[0].label}!`,
+        x: remaining[0].cx,
+        y: remaining[0].cy,
+      });
+    }
+  };
+
+  const handleReplay = () => {
+    playClickSound();
+    setFoundIds([]);
+    setTapFeedback(null);
+    setHintTargetId(null);
+    setComplete(false);
   };
 
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: 16,
-      padding: 16,
-    }}>
-      <h3 style={{ fontFamily: "'Fredoka One', cursive", color: '#27AE60', margin: 0 }}>
-        🔍 Spot the Circle
-      </h3>
-      <p style={{ fontSize: 16, color: '#757575', margin: 0 }}>
-        Found {foundCircles.length} of {CIRCLE_OBJECTS.length} circles!
-      </p>
+    <div className="w-full h-full flex flex-col justify-between gap-2 text-white overflow-hidden">
+      {/* Top Checklist Strip */}
+      <div className="flex items-center justify-between gap-2 bg-[#1b0e3d]/90 border border-purple-400/30 rounded-xl px-2.5 py-1.5 shrink-0 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {CIRCLE_TARGETS.map((obj) => {
+            const found = foundIds.includes(obj.id);
+            return (
+              <span
+                key={obj.id}
+                className={`px-2 py-0.5 rounded-full text-[11px] font-black border flex items-center gap-1 transition ${
+                  found
+                    ? 'bg-emerald-950/90 border-emerald-400 text-emerald-200'
+                    : 'bg-white/5 border-white/15 text-slate-300'
+                }`}
+              >
+                <span>{obj.emoji}</span>
+                <span className="hidden sm:inline">{obj.label}</span>
+                {found && <span>✓</span>}
+              </span>
+            );
+          })}
+        </div>
 
-      {/* Scene SVG */}
-      <div style={{
-        borderRadius: 20,
-        overflow: 'hidden',
-        boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
-        cursor: 'pointer',
-        position: 'relative',
-      }}>
-        <svg
-          viewBox="0 0 640 520"
-          width="100%"
-          style={{ maxWidth: 580, display: 'block', backgroundColor: '#FFF9C4' }}
-          onClick={handleSceneClick}
-        >
-          {/* Classroom Background */}
-          <rect x="0" y="0" width="640" height="520" fill="#FFF9C4" />
-
-          {/* Wall */}
-          <rect x="0" y="0" width="640" height="360" fill="#E8F5E9" />
-
-          {/* Chalkboard (rectangle — distractor) */}
-          <rect x="180" y="30" width="260" height="160" rx="8" fill="#37474F" stroke="#5D4037" strokeWidth="6" />
-          <text x="310" y="120" textAnchor="middle" fill="#FFFFFF" fontSize="24" fontFamily="'Fredoka', cursive">Shapes!</text>
-
-          {/* Window (rectangle — distractor) */}
-          <rect x="30" y="50" width="100" height="120" rx="4" fill="#BBDEFB" stroke="#5D4037" strokeWidth="4" />
-          <line x1="80" y1="50" x2="80" y2="170" stroke="#5D4037" strokeWidth="3" />
-          <line x1="30" y1="110" x2="130" y2="110" stroke="#5D4037" strokeWidth="3" />
-
-          {/* Clock on wall (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[0].cx} cy={CIRCLE_OBJECTS[0].cy} r={CIRCLE_OBJECTS[0].r}
-            fill={foundCircles.includes('clock') ? '#BBDEFB' : '#FFFFFF'}
-            stroke={foundCircles.includes('clock') ? '#4A90D9' : '#9E9E9E'}
-            strokeWidth={foundCircles.includes('clock') ? 4 : 2}
-            className={foundCircles.includes('clock') ? 'animate-circle-glow' : ''}
-          />
-          <text x={CIRCLE_OBJECTS[0].cx} y={CIRCLE_OBJECTS[0].cy + 6} textAnchor="middle" fontSize="24">
-            {foundCircles.includes('clock') ? '✅' : '🕐'}
-          </text>
-
-          {/* Door */}
-          <rect x="540" y="150" width="80" height="210" rx="4" fill="#8D6E63" stroke="#5D4037" strokeWidth="3" />
-
-          {/* Door knob (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[1].cx} cy={CIRCLE_OBJECTS[1].cy} r={CIRCLE_OBJECTS[1].r}
-            fill={foundCircles.includes('doorknob') ? '#BBDEFB' : '#FFD54F'}
-            stroke={foundCircles.includes('doorknob') ? '#4A90D9' : '#F9A825'}
-            strokeWidth={foundCircles.includes('doorknob') ? 4 : 2}
-          />
-          {foundCircles.includes('doorknob') && <text x={CIRCLE_OBJECTS[1].cx} y={CIRCLE_OBJECTS[1].cy + 6} textAnchor="middle" fontSize="16">✅</text>}
-
-          {/* Floor */}
-          <rect x="0" y="360" width="640" height="160" fill="#EFEBE9" />
-
-          {/* Desk */}
-          <rect x="100" y="340" width="300" height="20" rx="4" fill="#8D6E63" />
-          <rect x="120" y="360" width="10" height="80" fill="#795548" />
-          <rect x="380" y="360" width="10" height="80" fill="#795548" />
-
-          {/* Cup opening (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[2].cx} cy={CIRCLE_OBJECTS[2].cy} r={CIRCLE_OBJECTS[2].r}
-            fill={foundCircles.includes('cup_top') ? '#BBDEFB' : '#FFFFFF'}
-            stroke={foundCircles.includes('cup_top') ? '#4A90D9' : '#9E9E9E'}
-            strokeWidth={foundCircles.includes('cup_top') ? 4 : 2}
-          />
-          {foundCircles.includes('cup_top') && <text x={CIRCLE_OBJECTS[2].cx} y={CIRCLE_OBJECTS[2].cy + 6} textAnchor="middle" fontSize="16">✅</text>}
-
-          {/* Books on desk (rectangle — distractor) */}
-          <rect x="280" y="310" width="40" height="30" rx="3" fill="#E57373" />
-          <rect x="325" y="315" width="35" height="25" rx="3" fill="#64B5F6" />
-
-          {/* Coin on desk (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[3].cx} cy={CIRCLE_OBJECTS[3].cy} r={CIRCLE_OBJECTS[3].r}
-            fill={foundCircles.includes('coin') ? '#BBDEFB' : '#FFD54F'}
-            stroke={foundCircles.includes('coin') ? '#4A90D9' : '#FFA000'}
-            strokeWidth={foundCircles.includes('coin') ? 4 : 2}
-          />
-          {foundCircles.includes('coin') && <text x={CIRCLE_OBJECTS[3].cx} y={CIRCLE_OBJECTS[3].cy + 5} textAnchor="middle" fontSize="12">✅</text>}
-
-          {/* Ball on floor (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[4].cx} cy={CIRCLE_OBJECTS[4].cy} r={CIRCLE_OBJECTS[4].r}
-            fill={foundCircles.includes('ball') ? '#BBDEFB' : '#FF7043'}
-            stroke={foundCircles.includes('ball') ? '#4A90D9' : '#E64A19'}
-            strokeWidth={foundCircles.includes('ball') ? 4 : 2}
-          />
-          {foundCircles.includes('ball') && <text x={CIRCLE_OBJECTS[4].cx} y={CIRCLE_OBJECTS[4].cy + 6} textAnchor="middle" fontSize="18">✅</text>}
-
-          {/* Toy car body (rectangle — distractor) */}
-          <rect x="460" y="450" width="80" height="30" rx="8" fill="#42A5F5" />
-          <rect x="465" y="440" width="40" height="15" rx="5" fill="#64B5F6" />
-
-          {/* Toy car wheel (CIRCLE!) */}
-          <circle cx={CIRCLE_OBJECTS[5].cx} cy={CIRCLE_OBJECTS[5].cy} r={CIRCLE_OBJECTS[5].r}
-            fill={foundCircles.includes('wheel') ? '#BBDEFB' : '#424242'}
-            stroke={foundCircles.includes('wheel') ? '#4A90D9' : '#212121'}
-            strokeWidth={foundCircles.includes('wheel') ? 4 : 2}
-          />
-          {foundCircles.includes('wheel') && <text x={CIRCLE_OBJECTS[5].cx} y={CIRCLE_OBJECTS[5].cy + 6} textAnchor="middle" fontSize="16">✅</text>}
-
-          {/* Triangle sign on wall (distractor) */}
-          <polygon points="520,40 500,80 540,80" fill="#FFEB3B" stroke="#F57F17" strokeWidth="2" />
-        </svg>
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-xs font-black text-amber-300">
+            {foundIds.length} / {CIRCLE_TARGETS.length}
+          </span>
+          {!complete && (
+            <button
+              onClick={handleClue}
+              className="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[11px] font-black hover:bg-amber-400/30 cursor-pointer"
+            >
+              💡 Clue
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Tap feedback */}
-      {lastTap && (
-        <p style={{
-          fontWeight: 700,
-          fontSize: 18,
-          color: lastTap === 'found' ? '#4CAF50' : '#FF6B6B',
-          margin: 0,
-          animation: 'fadeIn 0.3s ease',
-        }}>
-          {lastTap === 'found' ? `You found the ${lastLabel}! ✅` : "That has corners! Look for round shapes! 🤔"}
-        </p>
-      )}
+      {/* High-Quality Illustrated Scene + Exact SVG Hitbox Overlay */}
+      <div
+        className="flex-1 min-h-0 w-full relative overflow-hidden flex items-center justify-center"
+        style={{ containerType: 'size' }}
+      >
+        <div
+          className="relative rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-2xl bg-[#0c0424]"
+          style={{
+            width: 'min(100cqw, calc(100cqh * 16 / 9))',
+            aspectRatio: '16 / 9',
+          }}
+        >
+          <img
+            src="/assets/images/spot_circle_scene.jpg"
+            alt="Playroom scene with 6 hidden circular objects and rectangular or triangular distractors"
+            className="w-full h-full object-fill select-none pointer-events-none block"
+          />
 
-      {complete && (
-        <div className="animate-bounce-in" style={{ textAlign: 'center' }}>
-          <Mascot mood="celebrating" size={100} />
-          <p style={{ fontFamily: "'Fredoka One', cursive", color: '#4CAF50', fontSize: 22 }}>
-            You found all the circles! 🎉
-          </p>
+          <svg
+            viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
+            className="absolute inset-0 w-full h-full cursor-pointer"
+            onClick={handleSceneClick}
+          >
+            {CIRCLE_TARGETS.map((obj) => {
+              const isFound = foundIds.includes(obj.id);
+              const isHinted = hintTargetId === obj.id;
+              return (
+                <g key={obj.id}>
+                  {/* Subtle hover zone */}
+                  <circle
+                    cx={obj.cx}
+                    cy={obj.cy}
+                    r={obj.r + 6}
+                    fill="transparent"
+                    stroke={isFound ? '#4ade80' : isHinted ? '#facc15' : 'transparent'}
+                    strokeWidth={isFound ? 8 : isHinted ? 8 : 0}
+                    strokeDasharray={isHinted && !isFound ? '14 8' : 'none'}
+                  />
+                  {isFound && (
+                    <>
+                      <circle
+                        cx={obj.cx}
+                        cy={obj.cy}
+                        r={obj.r + 6}
+                        fill="rgba(74, 222, 128, 0.22)"
+                        stroke="#4ade80"
+                        strokeWidth="6"
+                      />
+                      <circle
+                        cx={obj.cx + obj.r * 0.68}
+                        cy={obj.cy - obj.r * 0.68}
+                        r="20"
+                        fill="#16a34a"
+                        stroke="#ffffff"
+                        strokeWidth="3"
+                      />
+                      <text
+                        x={obj.cx + obj.r * 0.68}
+                        y={obj.cy - obj.r * 0.68 + 7}
+                        textAnchor="middle"
+                        fill="#ffffff"
+                        fontSize="22"
+                        fontWeight="bold"
+                      >
+                        ✓
+                      </text>
+                    </>
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Tap ripple feedback on wrong click */}
+            {tapFeedback && !tapFeedback.ok && (
+              <circle
+                cx={tapFeedback.x}
+                cy={tapFeedback.y}
+                r="28"
+                fill="rgba(244, 63, 94, 0.28)"
+                stroke="#fb7185"
+                strokeWidth="5"
+              />
+            )}
+          </svg>
         </div>
-      )}
+      </div>
+
+      {/* Bottom Feedback / Completion Bar */}
+      <div className="flex items-center justify-between gap-2 shrink-0">
+        <div
+          className={`flex-1 rounded-xl border px-3 py-1.5 text-xs sm:text-sm font-bold truncate ${
+            complete
+              ? 'bg-emerald-950/85 border-emerald-400 text-emerald-200'
+              : tapFeedback?.ok === true
+              ? 'bg-emerald-950/80 border-emerald-400/60 text-emerald-200'
+              : tapFeedback?.ok === false
+              ? 'bg-rose-950/80 border-rose-400/60 text-rose-200'
+              : 'bg-[#1b0e3d]/80 border-white/10 text-slate-200'
+          }`}
+        >
+          {complete
+            ? '🎉 Amazing! You spotted all 6 real-world circles in the playroom!'
+            : tapFeedback
+            ? tapFeedback.msg
+            : 'Tap all 6 perfectly round circles hiding in the playroom picture!'}
+        </div>
+
+        {complete && (
+          <div className="flex items-center gap-2 shrink-0">
+            <button onClick={handleReplay} className="btn-secondary text-xs font-bold px-3.5 py-1.5 rounded-full">
+              Replay 🔄
+            </button>
+            {onGoNextStation && (
+              <button onClick={onGoNextStation} className="btn-gold text-xs font-black px-4 py-1.5 rounded-full">
+                Play Worlds 🎮 →
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
